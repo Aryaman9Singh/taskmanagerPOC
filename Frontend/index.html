@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Assigner Board</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h1 class="app-title">Task Assigner Board</h1>
+
+    <div id="loginSection" class="card">
+        <h2>Login</h2>
+
+        <label>Select Role:</label>
+        <select id="roleSelect">
+            <option value="manager">Manager</option>
+            <option value="developer">Developer</option>    
+        </select>
+
+        <div id="devNameContainer" style="display:none;">
+            <label>Your Name:</label>
+            <input type="text" id="devName" placeholder="Enter your name" />
+        </div>
+
+        <button id="loginBtn">Login</button>
+    </div>
+
+
+    <div id="managerBoard" class="board" style="display:none;">
+
+        <h2>Manager Dashboard</h2>
+
+        <div class="search-task card">
+            <label for="managerTaskSearch">Search tasks</label>
+            <input type="text" id="managerTaskSearch" class="task-search-input" placeholder="Search by title or description..." />
+        </div>
+        <p class="search-no-results" id="managerSearchNoResults" style="display:none;">No tasks match your search.</p>
+
+        <div class="create-task card">
+            <h3>Create Task</h3>
+            <input type="text" id="taskTitle" placeholder="Task Title" />
+            <textarea id="taskDesc" placeholder="Task Description"></textarea>
+            <button id="createTaskBtn">Add Task</button>
+        </div>
+
+        <div class="columns">
+
+            <div class="column" id="unassignedColumn" data-status="unassigned">
+                <h3>Unassigned</h3>
+                <div class="task-list" id="unassignedTasks"></div>
+            </div>
+
+            <div class="column developer-column" data-dev="aryaman1">
+                <h3>aryaman1</h3>
+                <div class="task-list" id="dev-aryaman1"></div>
+            </div>
+
+            <div class="column developer-column" data-dev="aryaman2">
+                <h3>aryaman2</h3>
+                <div class="task-list" id="dev-aryaman2"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="developerBoard" class="board" style="display:none;">
+
+        <h2>Developer Dashboard</h2>
+        <h3 id="welcomeDev"></h3>
+
+        <div class="search-task card">
+            <label for="developerTaskSearch">Search tasks</label>
+            <input type="text" id="developerTaskSearch" class="task-search-input" placeholder="Search by title or description..." />
+        </div>
+    
+
+        <div class="columns">
+
+            <div class="column" data-status="todo">
+                <h3>My Tasks</h3>
+                <div class="task-list" id="todoTasks"></div>
+            </div>
+
+            <div class="column" data-status="inprogress">
+                <h3>In Progress</h3>
+                <div class="task-list" id="inprogressTasks"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <h3>Done</h3>
+                <div class="task-list" id="doneTasks"></div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <div id="editTaskModal" class="modal" style="display:none;">
+        <div class="modal-content card">
+            <h3>Edit Task</h3>
+            <input type="hidden" id="editTaskId" />
+            <label>Task Title</label>
+            <input type="text" id="editTaskTitle" placeholder="Task Title" />
+            <label>Task Description</label>
+            <textarea id="editTaskDesc" placeholder="Task Description"></textarea>
+            <div class="modal-actions">
+                <button id="editTaskSaveBtn">Save</button>
+                <button id="editTaskCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+   
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/dragdrop.js"></script>
+
+</body>
+</html>
